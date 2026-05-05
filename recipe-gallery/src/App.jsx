@@ -6,7 +6,19 @@ import './App.css'
 import { images } from './Gallery'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [index, setIndex] = useState(0)
+
+  const nextImage = () => {
+    setIndex((prev) => (prev +1) % images.length)
+    // Using the modulo operator (%) allows the gallery to loop back to start/end - pretty cool
+    //by using the jsx syntax => to execute functions we are saving a lot of code and it's more readable.
+  }
+
+  const prevImage = () => {
+    setIndex((prev) => (prev - 1 + images.length) % images.length)
+  }
+//this keeps jsx clean as opposed to writing images [index.url] and images [index.description] in the jsx below.
+  const currentItem = images[index]
 
   return (
     <>
@@ -17,11 +29,22 @@ function App() {
             Check out these delicious mouth-watering meals.
           </p>
         </div>
+
+        {/*Display Container */}
+        <div className="gallery-display">
+          <img
+            src={currentItem.url}
+            alt={currentItem.description}
+            style={{ width: '750px', height:'auto'}}
+          />
+          <p>{currentItem.description}</p>
+          </div>
+
         <div>
         <button
           type="button"
           className="previous" 
-          onClick={() => setCount((count) => count - 1)}
+          onClick={prevImage}
         >
           Previous
         </button>
@@ -29,7 +52,7 @@ function App() {
         <button
           type="button"
           className="next"
-          onClick={() => setCount((count) => count + 1)}
+          onClick={nextImage}
         >
           Next
         </button> 
